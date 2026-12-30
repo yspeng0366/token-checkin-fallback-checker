@@ -1,0 +1,14 @@
+# Example only: every value below is illustrative, not a real account.
+# The checker is a pure function; this file documents the evidence shape
+# a caller would assemble before asking for a verdict.
+evidence:
+  attempts:                              # example recorded round, in order
+    - method: token                      # example: token | web
+      outcome: failure                   # example: success | failure
+      reason: token_revoked              # example: token_revoked | other | none
+    - method: web                        # example: same-round fallback
+      outcome: success                   # example
+      reason: none                       # example: successes carry reason none
+  reported_success: true                 # example: what the caller reported
+# Compliant (example): token success, or token_revoked followed by a web
+# attempt in the same round, with the report matching the evidence.
